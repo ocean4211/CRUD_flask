@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="text-center">Transaction Records</h1>
+        {% if scope %}
+        <h5 class="text-center">{{ scope['min_amount'] }} <= Amount <={{ scope['max_amount'] }}</h5>
+                {% endif %}
+
+                <table class="table transaction-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <span class="sort-trigger">Date</span>
+                            </th>
+                            <th>
+                                <span class="sort-trigger">Amount</span>
+                            </th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>{{ transaction.date }}</td>
+                            <td>{{ transaction.amount }}</td>
+                            <td class="btn-gaps">
+                                <a class="btn btn-sm btn-primary"
+                                    href="{{ url_for('edit_transaction', transaction_id=transaction.id) }}">Edit</a>
+                                <a class="btn btn-sm btn-danger"
+                                    href="{{ url_for('delete_transaction', transaction_id=transaction.id) }}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="d-flex justify-content-center btn-gaps">
+                    <a class="btn btn-success" href="{{ url_for('add_transaction') }}">Add Transaction</a>
+                    <a class="btn btn-success" href="{{ url_for('search_transactions') }}">Search Transactions</a>
+                    {% if scope %}
+                    <a class="btn btn-info" href="{{ url_for('get_transactions') }}">All Transactions</a>
+                    {% endif %}
+                </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
